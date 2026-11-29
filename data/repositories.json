@@ -4,7 +4,7 @@
       "name": "ComfyUI-Character-Studio",
       "description": "Character Studio adds a compact `Character Recipe` node and a searchable ComfyUI sidebar. The sidebar has Portrait / Hair, Outfit, and Pose / Depth tabs. Every image is optional, and pose and depth may both be selected.",
       "stars": 1,
-      "forks": 0,
+      "forks": 1,
       "language": null,
       "topics": [],
       "url": "https://github.com/1038lab/ComfyUI-Character-Studio",
@@ -18,7 +18,7 @@
       "name": "ComfyUI-Open-H3-Regenerate-2K",
       "description": "A dedicated ComfyUI custom node engineered for NVIDIA's Open-H3-Regenerate-2K video super-resolution pipeline on MiniMax H3",
       "stars": 14,
-      "forks": 3,
+      "forks": 4,
       "language": "Python",
       "topics": [],
       "url": "https://github.com/1038lab/ComfyUI-Open-H3-Regenerate-2K",
@@ -46,7 +46,7 @@
       "name": "ComfyUI-Lotus-2",
       "description": "A fast, standalone ComfyUI custom node for Lotus & Lotus 2 (Generative Depth and Surface Normal estimation)",
       "stars": 6,
-      "forks": 2,
+      "forks": 3,
       "language": "Python",
       "topics": [],
       "url": "https://github.com/1038lab/ComfyUI-Lotus-2",
@@ -60,7 +60,7 @@
       "name": "ComfyUI-Depth-Anything-3",
       "description": "An all-in-one, ultra-fast ComfyUI custom node for **Depth Anything 3 (DA3)** ",
       "stars": 12,
-      "forks": 2,
+      "forks": 3,
       "language": "Python",
       "topics": [],
       "url": "https://github.com/1038lab/ComfyUI-Depth-Anything-3",
@@ -74,7 +74,7 @@
       "name": "ComfyUI-Hy-MT2",
       "description": "Lightweight ComfyUI translation node for Tencent Hy-MT2 models powered by GGUF (llama.cpp). Fast, memory-efficient, and cleanly managed.",
       "stars": 1,
-      "forks": 1,
+      "forks": 2,
       "language": "Python",
       "topics": [],
       "url": "https://github.com/1038lab/ComfyUI-Hy-MT2",
@@ -87,8 +87,8 @@
     {
       "name": "ComfyUI-MiniMax-H3-Promptor",
       "description": "A powerful, ComfyUI Custom node automation suite for generating cinema-production-grade prompts explicitly formatted for the **MiniMax H3 Video Generation System**.",
-      "stars": 274,
-      "forks": 37,
+      "stars": 275,
+      "forks": 38,
       "language": "Python",
       "topics": [],
       "url": "https://github.com/1038lab/ComfyUI-MiniMax-H3-Promptor",
@@ -143,7 +143,7 @@
     {
       "name": "ComfyUI-QwenASR",
       "description": "A lightweight ComfyUI custom node pack for Qwen3-ASR, providing simple speech‑to‑text workflows with local model caching and optional timestamp output. Supports Qwen/Qwen3‑ASR‑1.7B and 0.6B, with HuggingFace/ModelScope download options and clean integration for ComfyUI pipelines.",
-      "stars": 90,
+      "stars": 91,
       "forks": 21,
       "language": "Python",
       "topics": [],
@@ -450,7 +450,7 @@
     {
       "name": "ComfyUI-JoyCaption",
       "description": "Joy Caption is a ComfyUI node using the LLaVA model to generate stylized image captions, supporting batch processing and GGUF models.",
-      "stars": 338,
+      "stars": 339,
       "forks": 40,
       "language": "Python",
       "topics": [
@@ -544,8 +544,8 @@
     {
       "name": "ComfyUI-QwenVL",
       "description": "ComfyUI-QwenVL custom node: Integrates the Qwen-VL series, including Qwen2.5-VL, Qwen3-VL, Qwen3.5-VL, Qwen3.6-VL (MoE), and Qwen3.8-VL, with GGUF support for advanced multimodal AI in text generation, image understanding, and video analysis.",
-      "stars": 933,
-      "forks": 153,
+      "stars": 935,
+      "forks": 154,
       "language": "Python",
       "topics": [
         "comfyui",
@@ -627,7 +627,7 @@
     {
       "name": "ComfyUI-RMBG",
       "description": "A ComfyUI custom node designed for advanced image background removal and object, face, clothes, and fashion segmentation, utilizing multiple models including RMBG-2.0, VRMBG-3.0, FeyNoBg, Finegrain Box Segmenter, INSPYRENET, BEN, BEN2, BiRefNet, Lucida, SDMatte, SAM, SAM2, SAM3, Florence-2, YOLOv8/YOLO11, Big-Lama, and GroundingDINO.",
-      "stars": 2256,
+      "stars": 2257,
       "forks": 145,
       "language": "Python",
       "topics": [
@@ -675,5 +675,5 @@
       "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     }
   ],
-  "lastUpdated": "2026-11-28T14:34:40.197Z"
+  "lastUpdated": "2026-11-29T14:35:58.253Z"
 }
