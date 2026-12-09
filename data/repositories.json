@@ -73,7 +73,7 @@
     {
       "name": "ComfyUI-Hy-MT2",
       "description": "Lightweight ComfyUI translation node for Tencent Hy-MT2 models powered by GGUF (llama.cpp). Fast, memory-efficient, and cleanly managed.",
-      "stars": 1,
+      "stars": 2,
       "forks": 2,
       "language": "Python",
       "topics": [],
@@ -545,7 +545,7 @@
       "name": "ComfyUI-QwenVL",
       "description": "ComfyUI-QwenVL custom node: Integrates the Qwen-VL series, including Qwen2.5-VL, Qwen3-VL, Qwen3.5-VL, Qwen3.6-VL (MoE), and Qwen3.8-VL, with GGUF support for advanced multimodal AI in text generation, image understanding, and video analysis.",
       "stars": 937,
-      "forks": 153,
+      "forks": 154,
       "language": "Python",
       "topics": [
         "comfyui",
@@ -610,7 +610,7 @@
     {
       "name": "ComfyUI-EdgeTTS",
       "description": "ComfyUI-EdgeTTS is a powerful text-to-speech node for ComfyUI, leveraging Microsoft's Edge TTS capabilities. It enables seamless conversion of text into natural-sounding speech, supporting multiple languages and voices. Ideal for enhancing user interactions, this node is easy to integrate and customize, making it perfect for various applications.",
-      "stars": 84,
+      "stars": 85,
       "forks": 11,
       "language": "Python",
       "topics": [
@@ -627,8 +627,8 @@
     {
       "name": "ComfyUI-RMBG",
       "description": "A ComfyUI custom node designed for advanced image background removal and object, face, clothes, and fashion segmentation, utilizing multiple models including RMBG-2.0, VRMBG-3.0, FeyNoBg, Finegrain Box Segmenter, INSPYRENET, BEN, BEN2, BEN3, BiRefNet, Lucida, SDMatte, SAM, SAM2, SAM3, Florence-2, YOLOv8/YOLO11, Big-Lama, and GroundingDINO.",
-      "stars": 2277,
-      "forks": 146,
+      "stars": 2280,
+      "forks": 145,
       "language": "Python",
       "topics": [
         "comfyui",
@@ -675,5 +675,5 @@
       "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     }
   ],
-  "lastUpdated": "2026-12-08T17:14:35.191Z"
+  "lastUpdated": "2026-12-09T19:28:55.904Z"
 }
