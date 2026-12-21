@@ -1,6 +1,20 @@
 {
   "repositories": [
     {
+      "name": "ComfyHub-Bridge",
+      "description": "",
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "topics": [],
+      "url": "https://github.com/1038lab/ComfyHub-Bridge",
+      "has_pages": false,
+      "pages_url": "",
+      "category": "ai",
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    },
+    {
       "name": "ComfyUI-Character-Studio",
       "description": "Character Studio adds a compact `Character Recipe` node and a searchable ComfyUI sidebar. The sidebar has Portrait / Hair, Outfit, and Pose / Depth tabs. Every image is optional, and pose and depth may both be selected.",
       "stars": 1,
@@ -357,7 +371,7 @@
     {
       "name": "ComfyUI-Mosaic",
       "description": "",
-      "stars": 7,
+      "stars": 8,
       "forks": 2,
       "language": "Python",
       "topics": [],
@@ -450,7 +464,7 @@
     {
       "name": "ComfyUI-JoyCaption",
       "description": "Joy Caption is a ComfyUI node using the LLaVA model to generate stylized image captions, supporting batch processing and GGUF models.",
-      "stars": 341,
+      "stars": 340,
       "forks": 42,
       "language": "Python",
       "topics": [
@@ -627,7 +641,7 @@
     {
       "name": "ComfyUI-RMBG",
       "description": "A ComfyUI custom node for image & video background removal, alpha matting, and segmentation, supporting BiRefNet V2, AlphaAnything, RMBG-3.0/2.0, VRMBG-3.0, MultiMatte, FeyNoBg, Finegrain, INSPYRENET, BEN/BEN2/BEN3, BiRefNet, Lucida, SDMatte, SAM/SAM2/SAM3, Florence-2, YOLO, Big-Lama, and GroundingDINO.",
-      "stars": 2295,
+      "stars": 2298,
       "forks": 149,
       "language": "Python",
       "topics": [
@@ -675,5 +689,5 @@
       "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     }
   ],
-  "lastUpdated": "2026-12-20T11:14:48.226Z"
+  "lastUpdated": "2026-12-21T13:36:34.019Z"
 }
