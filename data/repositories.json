@@ -1,6 +1,20 @@
 {
   "repositories": [
     {
+      "name": "ComfyUI-GNM",
+      "description": "",
+      "stars": 0,
+      "forks": 1,
+      "language": "Python",
+      "topics": [],
+      "url": "https://github.com/1038lab/ComfyUI-GNM",
+      "has_pages": false,
+      "pages_url": "",
+      "category": "ai",
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    },
+    {
       "name": "ComfyHub-Bridge",
       "description": "",
       "stars": 0,
@@ -101,7 +115,7 @@
     {
       "name": "ComfyUI-MiniMax-H3-Promptor",
       "description": "A powerful, ComfyUI Custom node automation suite for generating cinema-production-grade prompts explicitly formatted for the **MiniMax H3 Video Generation System**.",
-      "stars": 283,
+      "stars": 284,
       "forks": 38,
       "language": "Python",
       "topics": [],
@@ -558,7 +572,7 @@
     {
       "name": "ComfyUI-QwenVL",
       "description": "ComfyUI-QwenVL custom node: Integrates the Qwen-VL series, including Qwen2.5-VL, Qwen3-VL, Qwen3.5-VL, Qwen3.6-VL (MoE), and Qwen3.8-VL, with GGUF support for advanced multimodal AI in text generation, image understanding, and video analysis.",
-      "stars": 946,
+      "stars": 948,
       "forks": 157,
       "language": "Python",
       "topics": [
@@ -641,8 +655,8 @@
     {
       "name": "ComfyUI-RMBG",
       "description": "A ComfyUI custom node for image & video background removal, alpha matting, and segmentation, supporting BiRefNet V2, AlphaAnything, RMBG-3.0/2.0, VRMBG-3.0, MultiMatte, FeyNoBg, Finegrain, INSPYRENET, BEN/BEN2/BEN3, BiRefNet, Lucida, SDMatte, SAM/SAM2/SAM3, Florence-2, YOLO, Big-Lama, and GroundingDINO.",
-      "stars": 2306,
-      "forks": 151,
+      "stars": 2308,
+      "forks": 152,
       "language": "Python",
       "topics": [
         "comfyui",
@@ -689,5 +703,5 @@
       "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     }
   ],
-  "lastUpdated": "2026-12-24T12:50:22.563Z"
+  "lastUpdated": "2026-12-25T12:41:17.807Z"
 }
