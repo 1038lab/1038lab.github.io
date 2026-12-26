@@ -45,7 +45,7 @@
     {
       "name": "ComfyUI-Open-H3-Regenerate-2K",
       "description": "A dedicated ComfyUI custom node engineered for NVIDIA's Open-H3-Regenerate-2K video super-resolution pipeline on MiniMax H3",
-      "stars": 16,
+      "stars": 17,
       "forks": 4,
       "language": "Python",
       "topics": [],
@@ -655,7 +655,7 @@
     {
       "name": "ComfyUI-RMBG",
       "description": "A ComfyUI custom node for image & video background removal, alpha matting, and segmentation, supporting BiRefNet V2, AlphaAnything, RMBG-3.0/2.0, VRMBG-3.0, MultiMatte, FeyNoBg, Finegrain, INSPYRENET, BEN/BEN2/BEN3, BiRefNet, Lucida, SDMatte, SAM/SAM2/SAM3, Florence-2, YOLO, Big-Lama, and GroundingDINO.",
-      "stars": 2308,
+      "stars": 2309,
       "forks": 152,
       "language": "Python",
       "topics": [
@@ -703,5 +703,5 @@
       "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     }
   ],
-  "lastUpdated": "2026-12-25T12:41:17.807Z"
+  "lastUpdated": "2026-12-26T11:58:34.665Z"
 }
