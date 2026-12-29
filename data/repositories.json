@@ -3,8 +3,8 @@
     {
       "name": "ComfyUI-GNM",
       "description": "A native PyTorch ComfyUI custom node suite for Google GNM v4 (Generative Anthropometric Model), enabling 3D head, 383-dimensional facial expression, and mesh extraction, motion retargeting, identity swapping, GPU UV texture baking, and fast rendering without external JAX or TensorFlow environments.",
-      "stars": 4,
-      "forks": 1,
+      "stars": 40,
+      "forks": 9,
       "language": "Python",
       "topics": [
         "comfyui",
@@ -120,7 +120,7 @@
     {
       "name": "ComfyUI-MiniMax-H3-Promptor",
       "description": "A powerful, ComfyUI Custom node automation suite for generating cinema-production-grade prompts explicitly formatted for the **MiniMax H3 Video Generation System**.",
-      "stars": 285,
+      "stars": 286,
       "forks": 38,
       "language": "Python",
       "topics": [],
@@ -577,7 +577,7 @@
     {
       "name": "ComfyUI-QwenVL",
       "description": "ComfyUI-QwenVL custom node: Integrates the Qwen-VL series, including Qwen2.5-VL, Qwen3-VL, Qwen3.5-VL, Qwen3.6-VL (MoE), and Qwen3.8-VL, with GGUF support for advanced multimodal AI in text generation, image understanding, and video analysis.",
-      "stars": 951,
+      "stars": 954,
       "forks": 157,
       "language": "Python",
       "topics": [
@@ -660,8 +660,8 @@
     {
       "name": "ComfyUI-RMBG",
       "description": "A ComfyUI custom node for image & video background removal, alpha matting, and segmentation, supporting BiRefNet V2, AlphaAnything, RMBG-3.0/2.0, VRMBG-3.0, MultiMatte, FeyNoBg, Finegrain, INSPYRENET, BEN/BEN2/BEN3, BiRefNet, Lucida, SDMatte, SAM/SAM2/SAM3, Florence-2, YOLO, Big-Lama, and GroundingDINO.",
-      "stars": 2316,
-      "forks": 154,
+      "stars": 2319,
+      "forks": 155,
       "language": "Python",
       "topics": [
         "comfyui",
@@ -708,5 +708,5 @@
       "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     }
   ],
-  "lastUpdated": "2026-12-28T14:53:32.468Z"
+  "lastUpdated": "2026-12-29T14:00:51.393Z"
 }
