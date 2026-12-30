@@ -1,10 +1,24 @@
 {
   "repositories": [
     {
+      "name": "ComfyUI-TinyASR",
+      "description": "TinyASR",
+      "stars": 0,
+      "forks": 0,
+      "language": null,
+      "topics": [],
+      "url": "https://github.com/1038lab/ComfyUI-TinyASR",
+      "has_pages": false,
+      "pages_url": "",
+      "category": "ai",
+      "featured": false,
+      "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    },
+    {
       "name": "ComfyUI-GNM",
       "description": "A native PyTorch ComfyUI custom node suite for Google GNM v4 (Generative Anthropometric Model), enabling 3D head, 383-dimensional facial expression, and mesh extraction, motion retargeting, identity swapping, GPU UV texture baking, and fast rendering without external JAX or TensorFlow environments.",
-      "stars": 40,
-      "forks": 9,
+      "stars": 59,
+      "forks": 11,
       "language": "Python",
       "topics": [
         "comfyui",
@@ -16,7 +30,7 @@
       "has_pages": false,
       "pages_url": "",
       "category": "ai",
-      "featured": false,
+      "featured": true,
       "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     },
     {
@@ -190,7 +204,7 @@
     {
       "name": "ComfyUI-QwenTTS",
       "description": "ComfyUI custom nodes for speech, voice cloning, and voice design based on Qwen3-TTS models",
-      "stars": 265,
+      "stars": 266,
       "forks": 18,
       "language": "Python",
       "topics": [],
@@ -446,7 +460,7 @@
     {
       "name": "ComfyUI-MiniMax-Remover",
       "description": "ComfyUI-MiniMax-Remover is a custom node for ComfyUI that enables fast and efficient object removal using minimax optimization. It works in two stages: first, it trains a remover with a simplified DiT model; then it distills a robust version using CFG guidance and fewer inference steps.",
-      "stars": 102,
+      "stars": 103,
       "forks": 7,
       "language": "Python",
       "topics": [
@@ -577,7 +591,7 @@
     {
       "name": "ComfyUI-QwenVL",
       "description": "ComfyUI-QwenVL custom node: Integrates the Qwen-VL series, including Qwen2.5-VL, Qwen3-VL, Qwen3.5-VL, Qwen3.6-VL (MoE), and Qwen3.8-VL, with GGUF support for advanced multimodal AI in text generation, image understanding, and video analysis.",
-      "stars": 954,
+      "stars": 955,
       "forks": 157,
       "language": "Python",
       "topics": [
@@ -660,7 +674,7 @@
     {
       "name": "ComfyUI-RMBG",
       "description": "A ComfyUI custom node for image & video background removal, alpha matting, and segmentation, supporting BiRefNet V2, AlphaAnything, RMBG-3.0/2.0, VRMBG-3.0, MultiMatte, FeyNoBg, Finegrain, INSPYRENET, BEN/BEN2/BEN3, BiRefNet, Lucida, SDMatte, SAM/SAM2/SAM3, Florence-2, YOLO, Big-Lama, and GroundingDINO.",
-      "stars": 2319,
+      "stars": 2320,
       "forks": 155,
       "language": "Python",
       "topics": [
@@ -708,5 +722,5 @@
       "image": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
     }
   ],
-  "lastUpdated": "2026-12-29T14:00:51.393Z"
+  "lastUpdated": "2026-12-30T13:12:59.314Z"
 }
