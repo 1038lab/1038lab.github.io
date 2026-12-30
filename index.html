@@ -1,273 +1,170 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AILab | Pioneering AI Innovation</title>
-    <meta name="description"
-        content="AILab - Pioneering the future of artificial intelligence with cutting-edge ComfyUI solutions and innovative AI tools.">
-    <meta name="keywords"
-        content="AI, artificial intelligence, ComfyUI, machine learning, innovation, technology, AILab">
-    <meta name="author" content="AILab">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://1038lab.github.io/">
-    <meta property="og:title" content="AILab | Pioneering AI Innovation">
-    <meta property="og:description"
-        content="Pioneering the future of artificial intelligence with cutting-edge ComfyUI solutions and innovative AI tools.">
-    <meta property="og:image" content="https://avatars.githubusercontent.com/u/129358391?v=4">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://1038lab.github.io/">
-    <meta property="twitter:title" content="AILab | Pioneering AI Innovation">
-    <meta property="twitter:description"
-        content="Pioneering the future of artificial intelligence with cutting-edge ComfyUI solutions and innovative AI tools.">
-    <meta property="twitter:image" content="https://avatars.githubusercontent.com/u/129358391?v=4">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="https://avatars.githubusercontent.com/u/129358391?v=4">
-
-    <!-- Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'sans': ['Inter', 'system-ui', 'sans-serif'],
-                        'mono': ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        'primary': {
-                            50: '#f0f9ff',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            900: '#1e3a8a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1038lab | Tools for Creative Work</title>
+  <meta name="description" content="1038lab makes open-source tools for creating images, editing video, understanding visual content, and working with speech.">
+  <link rel="canonical" href="https://1038lab.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://1038lab.github.io/">
+  <meta property="og:title" content="1038lab | Tools for Creative Work">
+  <meta property="og:description" content="Open-source tools for image, video, and audio creation.">
+  <meta property="og:image" content="https://1038lab.github.io/assets/rmbg-portrait.webp">
+  <meta name="theme-color" content="#0d120f">
+  <link rel="icon" href="https://avatars.githubusercontent.com/u/129358391?v=4">
+  <script>
+    (() => {
+      let theme = 'dark';
+      try {
+        const saved = localStorage.getItem('1038lab-v4-theme');
+        if (['light', 'dark', 'system'].includes(saved)) theme = saved;
+      } catch (error) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body class="bg-white text-gray-900 font-sans">
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b border-gray-200 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center space-x-3">
-                    <img src="https://avatars.githubusercontent.com/u/129358391?v=4" alt="AILab"
-                        class="w-8 h-8 rounded-full">
-                    <span class="text-xl font-semibold text-gray-900">AILab</span>
-                </div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#projects" class="text-gray-600 hover:text-gray-900 transition-colors">Projects</a>
-                    <a href="#about" class="text-gray-600 hover:text-gray-900 transition-colors">About</a>
-                    <a href="https://github.com/1038lab" target="_blank"
-                        class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors">GitHub</a>
-                </div>
-                <!-- Mobile menu button -->
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-            <!-- Mobile menu -->
-            <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
-                <div class="px-4 py-2 space-y-2">
-                    <a href="#projects"
-                        class="block py-2 text-gray-600 hover:text-gray-900 transition-colors">Projects</a>
-                    <a href="#about" class="block py-2 text-gray-600 hover:text-gray-900 transition-colors">About</a>
-                    <a href="https://github.com/1038lab" target="_blank"
-                        class="block py-2 text-gray-600 hover:text-gray-900 transition-colors">GitHub</a>
-                </div>
-            </div>
+  <div class="opening">
+  <header class="header wrap">
+      <a class="brand" href="#top" aria-label="1038lab home">
+        <img src="assets/logo.png" alt="" width="34" height="34">
+        <span>1038lab</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#selected">Selected work</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/1038lab">GitHub ↗</a>
+      </nav>
+      <label class="theme">
+        <span class="sr-only">Theme</span>
+        <select id="theme" aria-label="Theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="system">System</option>
+        </select>
+      </label>
+    </header>
+
+    <div class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Open-source creative tools</p>
+        <h1 id="hero-title">Every detail<br>makes a<br><span>difference.</span></h1>
+        <p class="hero-description">We build tools for creating images, editing video, and working with sound. Made for ComfyUI, shared with everyone.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#selected">Explore our work <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/1038lab">View on GitHub</a>
         </div>
-    </nav>
+      </div>
+      <figure class="hero-visual">
+        <div class="hero-orbit" aria-hidden="true"></div>
+        <a class="hero-portrait" href="https://github.com/1038lab/ComfyUI-RMBG">
+          <img src="assets/hero-portrait.webp" alt="Portrait with its background removed by ComfyUI-RMBG" width="544" height="821" fetchpriority="high">
+        </a>
+        <figcaption>
+          <a href="https://github.com/1038lab/ComfyUI-RMBG">
+            <span>ComfyUI-RMBG</span>
+            <small>Background removal &amp; matting ↗</small>
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="hero-bottom wrap">
+      <span>Image</span><span>Video</span><span>Vision &amp; language</span><span>Audio</span><span>Workflow tools</span>
+    </div>
+  </div>
 
-    <!-- Hero Section -->
-    <section class="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center">
-                <h1 class="text-4xl sm:text-6xl font-bold text-gray-900 mb-6">
-                    Pioneering AI
-                    <span class="text-primary-600">Innovation</span>
-                </h1>
-                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-                    We create intelligent solutions that transform industries through cutting-edge artificial
-                    intelligence and machine learning technologies.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                    <a href="#projects"
-                        class="bg-primary-600 text-white px-8 py-3 rounded-lg hover:bg-primary-700 transition-colors">
-                        Explore Projects
-                    </a>
-                    <a href="https://github.com/1038lab" target="_blank"
-                        class="border border-gray-300 text-gray-700 px-8 py-3 rounded-lg hover:bg-gray-50 transition-colors">
-                        View on GitHub
-                    </a>
-                </div>
-
-                <!-- Stats -->
-                <div class="grid grid-cols-3 gap-8 max-w-md mx-auto">
-                    <div class="text-center">
-                        <div class="text-3xl font-bold text-gray-900">14</div>
-                        <div class="text-sm text-gray-600">Projects</div>
-                    </div>
-                    <div class="text-center">
-                        <div class="text-3xl font-bold text-gray-900">1.4K+</div>
-                        <div class="text-sm text-gray-600">Stars</div>
-                    </div>
-                    <div class="text-center">
-                        <div class="text-3xl font-bold text-gray-900">69</div>
-                        <div class="text-sm text-gray-600">Followers</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <main id="main">
+    <section class="manifesto wrap" aria-label="About our work">
+      <p>Complex models.<br>Simple creative workflows. <span>We turn new ideas in image, video, and audio processing into practical tools for artists and developers.</span></p>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-16 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Projects</h2>
-                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
-                    Innovative AI solutions that push the boundaries of what's possible
-                </p>
-            </div>
-
-            <!-- Search and Filter -->
-            <div class="mb-8 space-y-4">
-                <div class="w-full">
-                    <input type="text" id="search" placeholder="Search projects..."
-                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-base">
-                </div>
-                <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
-                    <button
-                        class="filter-btn active px-4 py-2 rounded-lg bg-primary-600 text-white text-sm sm:text-base"
-                        data-filter="all">All</button>
-                    <button
-                        class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 text-sm sm:text-base"
-                        data-filter="ai">AI</button>
-                    <button
-                        class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 text-sm sm:text-base"
-                        data-filter="image">Image</button>
-                    <button
-                        class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 text-sm sm:text-base"
-                        data-filter="tts">Tts</button>
-                    <button
-                        class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 text-sm sm:text-base"
-                        data-filter="web">Web</button>
-                </div>
-            </div>
-
-            <!-- Projects Grid -->
-            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Projects will be loaded here by JavaScript -->
-            </div>
+    <section class="selected wrap" id="selected" aria-labelledby="selected-title" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 id="selected-title">A closer look at<br>what we create.</h2>
         </div>
+        <a class="text-link" href="#projects">Browse all projects <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="stories" id="stories"></div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h2 class="text-3xl font-bold text-gray-900 mb-6">About AILab</h2>
-                    <p class="text-lg text-gray-600 mb-6">
-                        AILab stands at the forefront of artificial intelligence innovation, crafting revolutionary
-                        solutions that bridge the gap between imagination and reality.
-                    </p>
-                    <p class="text-lg text-gray-600 mb-8">
-                        We specialize in developing cutting-edge ComfyUI ecosystems, advanced neural networks, and
-                        transformative AI technologies that empower creators and researchers worldwide.
-                    </p>
-
-                    <div class="space-y-6">
-                        <div class="flex items-start space-x-4">
-                            <div class="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center">
-                                <svg class="w-4 h-4 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
-                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-gray-900">AI Innovation</h3>
-                                <p class="text-gray-600">Pushing the boundaries of artificial intelligence with
-                                    cutting-edge research and development.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start space-x-4">
-                            <div class="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center">
-                                <svg class="w-4 h-4 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
-                                    <path
-                                        d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-gray-900">Open Source</h3>
-                                <p class="text-gray-600">Contributing to the community with high-quality, open-source
-                                    solutions and tools.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start space-x-4">
-                            <div class="w-8 h-8 bg-primary-100 rounded-lg flex items-center justify-center">
-                                <svg class="w-4 h-4 text-primary-600" fill="currentColor" viewBox="0 0 20 20">
-                                    <path
-                                        d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="font-semibold text-gray-900">Community Driven</h3>
-                                <p class="text-gray-600">Building tools that empower creators and developers in the AI
-                                    community.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative">
-                    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
-                        alt="AI Technology" class="rounded-lg shadow-lg">
-                </div>
-            </div>
+    <section class="collection wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The collection</p>
+          <h2 id="projects-title">Find your next tool.</h2>
         </div>
+        <p id="project-count" role="status">Loading projects…</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="category-filters" id="category-filters" role="group" aria-label="Project categories"></div>
+        <div class="search-tools">
+          <label class="search-field">
+            <span class="sr-only">Search projects</span>
+            <input type="search" id="search" placeholder="Search projects" disabled>
+          </label>
+          <label>
+            <span class="sr-only">Sort projects</span>
+            <select id="sort" disabled>
+              <option value="stars">Most stars</option>
+              <option value="forks">Most forks</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="message" id="message" hidden></div>
+      <div class="gallery" id="gallery"></div>
+      <div class="more" id="more-wrap" hidden>
+        <button type="button" id="more" class="button secondary">Show more projects <span aria-hidden="true">↓</span></button>
+      </div>
+
+      <div class="other-projects" id="other-projects" hidden>
+        <h3>More tools &amp; experiments</h3>
+        <div class="other-list" id="other-list"></div>
+      </div>
+      <noscript><p>Enable JavaScript to browse projects, or visit <a href="https://github.com/1038lab?tab=repositories">1038lab on GitHub</a>.</p></noscript>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="flex items-center space-x-3 mb-4 md:mb-0">
-                    <img src="https://avatars.githubusercontent.com/u/129358391?v=4" alt="AILab"
-                        class="w-8 h-8 rounded-full">
-                    <span class="text-xl font-semibold">AILab</span>
-                </div>
-                <div class="text-center md:text-right">
-                    <p class="text-gray-400 mb-2">Pioneering the future of artificial intelligence</p>
-                    <p class="text-gray-500">&copy; 2025 AILab. All rights reserved.</p>
-                </div>
-            </div>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <img class="about-image" src="assets/about-lbm.webp" alt="" loading="lazy">
+      <div class="about-inner wrap">
+        <p class="eyebrow">About 1038lab</p>
+        <h2 id="about-title">Built in the open.<br>Ready for your workflow.</h2>
+        <p class="about-description">We work with artists, developers, and researchers to make creative technology easier to use. Interested in collaborating?</p>
+        <a class="button primary" href="mailto:1038lab@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+        <div class="stats" id="stats" hidden>
+          <p><strong id="total-projects"></strong><span>Open-source projects</span></p>
+          <p><strong id="total-stars"></strong><span>Stars on GitHub</span></p>
         </div>
-    </footer>
+      </div>
+    </section>
+  </main>
 
-    <script src="script.js"></script>
+  <footer class="footer wrap" id="contact">
+    <div class="footer-main">
+      <a href="mailto:1038lab@gmail.com">1038lab@gmail.com</a>
+      <nav aria-label="External links">
+        <a href="https://github.com/1038lab">GitHub</a>
+        <a href="https://huggingface.co/1038lab">Hugging Face</a>
+        <a href="https://www.youtube.com/@Ai-Lab-1038">YouTube</a>
+        <a href="https://x.com/1038lab">X</a>
+      </nav>
+    </div>
+    <a class="footer-brand" href="#top" aria-label="1038lab, back to top">1038lab</a>
+    <div class="footer-bottom">
+      <span id="year"></span>
+      <span id="last-updated"></span>
+    </div>
+  </footer>
 </body>
-
 </html>

@@ -1,437 +1,376 @@
-// Global variables for data
-let repositories = [];
-let websiteConfig = {};
+(() => {
+  const $ = id => document.getElementById(id);
+  const format = new Intl.NumberFormat('en-US');
 
-// Load data from JSON files
-async function loadData() {
+  const categories = {
+    image: 'Image',
+    video: 'Video',
+    vision: 'Vision & language',
+    audio: 'Audio',
+    workflow: 'Workflow & tools',
+    other: 'Other'
+  };
+
+  const categoryGroups = {
+    image: ['ComfyUI-RMBG', 'ComfyUI-OmniGen', 'ComfyUI-MiniMax-Remover', 'ComfyUI-Mosaic', 'ComfyUI-LBM', 'ComfyUI-ReduxFineTune', 'ComfyUI-Lotus-2', 'ComfyUI-Depth-Anything-3', 'ComfyUI-Pollinations', 'ComfyUI-Character-Studio'],
+    video: ['ComfyUI-Open-H3-Regenerate-2K', 'ComfyUI-M2MR', 'ComfyUI-FlashVSR', 'ComfyUI-SteadyDancer', 'ComfyUI-GNM'],
+    vision: ['ComfyUI-QwenVL', 'ComfyUI-JoyCaption', 'ComfyUI-MiniCPM', 'ComfyUI-Blip', 'ComfyUI-Youtu-VL', 'ComfyUI-DeepSeek-OCR', 'ComfyUI-Hy-MT2'],
+    audio: ['ComfyUI-QwenASR'],
+    workflow: ['ComfyHub-Bridge', 'ComfyUI-MiniMax-H3-Promptor', 'Agnes-AI', 'ComfyUI-Agnes-AI', 'ComfyUI-nunchaku', 'ComfyUI-NodeAlign', 'ComfyUI-API-Manager', 'Gemini-APPs', 'Safetensors-Converter', 'ComfyUI-PromptManager', 'ComfyUI-WildPromptor']
+  };
+  const categoryMap = new Map(Object.entries(categoryGroups).flatMap(([key, names]) => names.map(name => [name, key])));
+
+  const images = {
+    'ComfyUI-RMBG': 'rmbg-portrait',
+    'ComfyUI-QwenVL': 'qwenvl',
+    'ComfyUI-JoyCaption': 'joycaption',
+    'ComfyUI-OmniGen': 'omnigen-cafe',
+    'ComfyUI-LBM': 'lbm',
+    'ComfyUI-MiniCPM': 'minicpm',
+    'ComfyUI-Blip': 'blip',
+    'ComfyUI-Depth-Anything-3': 'depth',
+    'ComfyUI-Lotus-2': 'lotus',
+    'ComfyUI-MiniMax-Remover': 'remover',
+    'ComfyUI-ReduxFineTune': 'redux',
+    'Agnes-AI': 'agnes',
+    'ComfyUI-Agnes-AI': 'agnes-comfy',
+    'ComfyUI-Pollinations': 'pollinations',
+    'ComfyUI-Youtu-VL': 'youtu',
+    'ComfyUI-nunchaku': 'nunchaku',
+    'Gemini-APPs': 'gemini',
+    'ComfyUI-Mosaic': 'mosaic'
+  };
+
+  const screenshots = {
+    'ComfyUI-QwenTTS': 'qwenaudio',
+    'ComfyUI-MiniMax-H3-Promptor': 'h3',
+    'ComfyUI-QwenASR': 'qwenasr',
+    'ComfyUI-FireRedTTS': 'firered',
+    'ComfyUI-KokoroTTS': 'kokoro',
+    'ComfyUI-EdgeTTS': 'edge',
+    'ComfyUI-MegaTTS': 'mega',
+    'ComfyUI-NodeAlign': 'nodealign',
+    'ComfyUI-Open-H3-Regenerate-2K': 'open-h3',
+    'ComfyUI-SparkTTS': 'spark',
+    'ComfyUI-VoxCPMTTS': 'voxcpm',
+    'ComfyUI-WildPromptor': 'wildpromptor'
+  };
+
+  const summaries = {
+    'ComfyUI-RMBG': 'Separate subjects from their backgrounds, including fine details like hair, glass, and fur. Works with both images and video.',
+    'ComfyUI-QwenVL': 'Describe images, analyze video, and generate text using Qwen vision-language models.',
+    'ComfyUI-JoyCaption': 'Write detailed, stylized captions for individual images or entire collections.',
+    'ComfyUI-OmniGen': 'Create images from text and edit existing pictures within a single ComfyUI workflow.',
+    'ComfyUI-LBM': 'Change the lighting of an image with Latent Bridge Matching.',
+    'ComfyUI-MiniCPM': 'Analyze images and write captions with MiniCPM vision-language models.',
+    'ComfyUI-Blip': 'Fast image captioning on both CPU and GPU.',
+    'ComfyUI-Depth-Anything-3': 'Estimate depth in images and video with Depth Anything 3.',
+    'ComfyUI-Lotus-2': 'Generate depth maps and surface normals from a single image.',
+    'ComfyUI-MiniMax-Remover': 'Remove unwanted objects from images.',
+    'ComfyUI-ReduxFineTune': 'Transfer and combine visual styles with Flux Redux.',
+    'Agnes-AI': 'Generate text, images, and video from the command line.',
+    'ComfyUI-Agnes-AI': 'Create images and videos in ComfyUI without a local GPU.',
+    'ComfyUI-Pollinations': 'Generate images through the Pollinations API.',
+    'ComfyUI-Youtu-VL': 'Visual understanding with Youtu-VL.',
+    'ComfyUI-nunchaku': 'Use Nunchaku models in ComfyUI.',
+    'Gemini-APPs': 'A collection of applications built with the Gemini API.',
+    'ComfyUI-Mosaic': 'Mosaic effects for images in ComfyUI.',
+    'ComfyUI-QwenTTS': 'Generate speech, clone voices, and design new voices.',
+    'ComfyUI-MiniMax-H3-Promptor': 'Write cinematic prompts for MiniMax H3 video generation.',
+    'ComfyUI-QwenASR': 'Transcribe speech locally, with optional timestamps.',
+    'ComfyUI-FireRedTTS': 'Create expressive, multi-speaker dialogue.',
+    'ComfyUI-KokoroTTS': 'Text-to-speech with multiple voices and languages.',
+    'ComfyUI-EdgeTTS': 'Multilingual text-to-speech using Microsoft Edge.',
+    'ComfyUI-MegaTTS': 'Chinese and English speech synthesis and voice cloning.',
+    'ComfyUI-NodeAlign': 'Align and distribute nodes across a ComfyUI graph.',
+    'ComfyUI-Open-H3-Regenerate-2K': 'Upscale MiniMax H3 video to 2K.',
+    'ComfyUI-SparkTTS': 'Natural speech synthesis with SparkTTS.',
+    'ComfyUI-VoxCPMTTS': 'Speech generation and voice cloning with VoxCPM.',
+    'ComfyUI-WildPromptor': 'Create, organize, and manage prompts.'
+  };
+
+  const featuredNames = ['ComfyUI-RMBG', 'ComfyUI-QwenVL', 'ComfyUI-JoyCaption', 'ComfyUI-OmniGen'];
+  const pageSize = 9;
+  let projects = [];
+  let display = {};
+  let currentCategory = 'all';
+  let limit = pageSize;
+
+  const themeSelect = $('theme');
+  themeSelect.value = document.documentElement.dataset.theme || 'dark';
+  themeSelect.addEventListener('change', () => {
+    const theme = themeSelect.value;
+    document.documentElement.dataset.theme = theme;
     try {
-        // Load repositories data
-        const repoResponse = await fetch('./data/repositories.json');
-        if (!repoResponse.ok) {
-            throw new Error(`Failed to load repositories: ${repoResponse.status}`);
-        }
-        const repoData = await repoResponse.json();
-        repositories = repoData.repositories || [];
+      localStorage.setItem('1038lab-v4-theme', theme);
+    } catch (error) {}
+  });
+  $('year').textContent = `© ${new Date().getFullYear()} 1038lab`;
 
-        // Load website config
-        const configResponse = await fetch('./website-config.json');
-        if (!configResponse.ok) {
-            throw new Error(`Failed to load config: ${configResponse.status}`);
-        }
-        websiteConfig = await configResponse.json();
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
 
-        // Filter repositories based on config
-        repositories = filterRepositories(repositories);
-
-        return true;
+  function safeUrl(value) {
+    try {
+      const url = new URL(value);
+      return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
     } catch (error) {
-        console.error('Error loading data:', error);
-        return false;
+      return null;
     }
-}
+  }
 
-// Filter repositories based on website config
-function filterRepositories(repos) {
-    const config = websiteConfig.repositories || {};
-    const hiddenRepos = config.hiddenRepos || [];
-    const filters = config.filters || {};
+  function link(text, url, className) {
+    const href = safeUrl(url);
+    const node = el(href ? 'a' : 'span', className, text);
+    if (href) node.href = href;
+    return node;
+  }
 
-    return repos.filter(repo => {
-        // Skip hidden repositories
-        if (hiddenRepos.includes(repo.name)) {
-            return false;
-        }
+  function plainText(value) {
+    return String(value || '')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/\*\*|__|`/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
 
-        // Skip forks if configured
-        if (filters.hideForks && repo.fork) {
-            return false;
-        }
+  function getCategory(repo) {
+    if (categoryMap.has(repo.name)) return categoryMap.get(repo.name);
+    if (repo.category === 'audio') return 'audio';
+    if (repo.category === 'image') return 'image';
+    if (repo.category === 'web') return 'workflow';
+    return 'other';
+  }
 
-        // Skip repositories with insufficient stars
-        if (filters.minimumStars && repo.stars < filters.minimumStars) {
-            return false;
-        }
+  function shortName(name) {
+    return name === 'ComfyUI-Agnes-AI' ? name : name.replace(/^ComfyUI-/, '');
+  }
 
-        return true;
+  function picture(repo, eager = false) {
+    const visual = images[repo.name];
+    const key = visual || screenshots[repo.name];
+    const anchor = link('', repo.url, `picture${visual ? '' : ' screenshot'}`);
+    anchor.setAttribute('aria-label', `View ${repo.name} on GitHub`);
+    const img = el('img');
+    img.src = `assets/${key}.webp`;
+    img.alt = `${repo.name} ${visual ? 'example' : 'interface'}`;
+    img.loading = eager ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    anchor.append(img);
+    return anchor;
+  }
+
+  function links(repo) {
+    const group = el('div', 'project-links');
+    const source = link('GitHub ↗', repo.url);
+    source.setAttribute('aria-label', `${repo.name} on GitHub`);
+    group.append(source);
+    if (repo.has_pages && repo.pages_url) {
+      const demo = link('Demo ↗', repo.pages_url);
+      demo.setAttribute('aria-label', `${repo.name} demo`);
+      group.append(demo);
+    }
+    return group;
+  }
+
+  function metadata(repo) {
+    const parts = [categories[repo.category]];
+    if (display.showStarCount !== false) parts.push(`${format.format(repo.stars)} ${repo.stars === 1 ? 'star' : 'stars'}`);
+    return el('p', 'metadata', parts.join('  ·  '));
+  }
+
+  function renderSelected() {
+    const featured = featuredNames.map(name => projects.find(p => p.name === name)).filter(Boolean);
+    const fragment = document.createDocumentFragment();
+    featured.forEach(repo => {
+      const article = el('article', 'story');
+      const media = el('div', 'story-media');
+      media.append(picture(repo));
+      if (repo.name === 'ComfyUI-RMBG') {
+        const secondary = picture(repo);
+        secondary.classList.add('story-secondary');
+        const img = secondary.querySelector('img');
+        img.src = 'assets/rmbg-football.webp';
+        img.alt = 'Another ComfyUI-RMBG background removal example';
+        media.classList.add('paired');
+        media.append(secondary);
+      }
+      const copy = el('div', 'story-copy');
+      copy.append(metadata(repo));
+      const title = el('h3');
+      title.append(link(shortName(repo.name), repo.url));
+      copy.append(title, el('p', 'story-description', repo.summary), links(repo));
+      article.append(media, copy);
+      fragment.append(article);
     });
-}
+    $('stories').replaceChildren(fragment);
+    $('selected').hidden = featured.length === 0;
+  }
 
-// DOM elements - will be initialized after DOM loads
-let projectsGrid;
-let searchInput;
-let sortSelect;
-let projectCountElement;
-let lastUpdatedElement;
-
-// State
-let currentFilter = 'all';
-let searchTerm = '';
-let currentSort = 'stars';
-
-// Initialize the page
-document.addEventListener('DOMContentLoaded', async function () {
-    // Initialize DOM elements
-    projectsGrid = document.getElementById('projects-grid');
-    searchInput = document.getElementById('search');
-    sortSelect = document.getElementById('sortSelect');
-    projectCountElement = document.getElementById('projectCount');
-    lastUpdatedElement = document.getElementById('lastUpdated');
-
-    const dataLoaded = await loadData();
-    if (dataLoaded) {
-        updateFilterButtons();
-        updateProjectCount();
+  function renderCategories() {
+    const container = $('category-filters');
+    const entries = [['all', 'All'], ...Object.entries(categories).filter(([key]) => projects.some(p => p.category === key))];
+    entries.forEach(([key, label]) => {
+      const button = el('button', '', label);
+      button.type = 'button';
+      button.dataset.category = key;
+      button.setAttribute('aria-pressed', String(key === currentCategory));
+      button.addEventListener('click', () => {
+        currentCategory = key;
+        limit = pageSize;
+        container.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
         renderProjects();
-        setupEventListeners();
-        setupScrollEffects();
-    } else {
-        // Show error message if data loading fails
-        if (projectsGrid) {
-            projectsGrid.innerHTML = `
-                <div class="col-span-full text-center py-12">
-                    <div class="text-gray-400 text-6xl mb-4">⚠️</div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Failed to load projects</h3>
-                    <p class="text-gray-600">Please try refreshing the page.</p>
-                </div>
-            `;
+      });
+      container.append(button);
+    });
+  }
+
+  function renderProjects() {
+    const query = $('search').value.trim().toLowerCase();
+    const sort = $('sort').value;
+    const filtered = projects.filter(repo => {
+      const text = [repo.name, repo.description, repo.summary, ...repo.topics, categories[repo.category]].join(' ').toLowerCase();
+      return (currentCategory === 'all' || repo.category === currentCategory) && text.includes(query);
+    });
+    filtered.sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name) : (b[sort] - a[sort]) || a.name.localeCompare(b.name));
+
+    const illustrated = filtered.filter(p => images[p.name] || screenshots[p.name]);
+    const others = filtered.filter(p => !images[p.name] && !screenshots[p.name]);
+    const gallery = document.createDocumentFragment();
+
+    illustrated.slice(0, limit).forEach(repo => {
+      const article = el('article', 'work');
+      article.append(picture(repo));
+      const copy = el('div', 'work-copy');
+      copy.append(metadata(repo));
+      const title = el('h3');
+      title.append(link(shortName(repo.name), repo.url));
+      copy.append(title);
+      if (repo.summary) copy.append(el('p', 'description', repo.summary));
+      if (repo.has_pages && repo.pages_url) {
+        const demo = link('Open demo ↗', repo.pages_url, 'demo-link');
+        demo.setAttribute('aria-label', `${repo.name} demo`);
+        copy.append(demo);
+      }
+      article.append(copy);
+      gallery.append(article);
+    });
+    $('gallery').replaceChildren(gallery);
+    $('more-wrap').hidden = illustrated.length <= limit;
+
+    const otherList = document.createDocumentFragment();
+    others.forEach(repo => {
+      const item = el('article', 'other-work');
+      const title = el('h4');
+      title.append(link(shortName(repo.name), repo.url));
+      item.append(title);
+      if (repo.summary) item.append(el('p', 'description', repo.summary));
+      otherList.append(item);
+    });
+    $('other-list').replaceChildren(otherList);
+    $('other-projects').hidden = others.length === 0;
+
+    $('project-count').textContent = `${filtered.length} of ${projects.length} projects`;
+    const message = $('message');
+    message.replaceChildren();
+    message.hidden = filtered.length !== 0;
+    if (!filtered.length) {
+      message.append(el('p', '', projects.length ? 'No projects match your search.' : 'No projects are available.'));
+      if (projects.length) {
+        const reset = el('button', 'text-link', 'Clear filters');
+        reset.type = 'button';
+        reset.addEventListener('click', () => {
+          currentCategory = 'all';
+          limit = pageSize;
+          $('search').value = '';
+          $('category-filters').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.category === 'all')));
+          renderProjects();
+          $('search').focus();
+        });
+        message.append(reset);
+      }
+    }
+  }
+
+  async function getJson(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Failed to load ${url}: ${response.status}`);
+    return response.json();
+  }
+
+  async function init() {
+    try {
+      const [data, config] = await Promise.all([
+        getJson('data/repositories.json'),
+        getJson('website-config.json')
+      ]);
+      if (!Array.isArray(data.repositories)) throw new Error('Invalid repository data');
+      const settings = config.repositories || {};
+      const hidden = new Set(settings.hiddenRepos || []);
+      const filters = settings.filters || {};
+      display = config.display || {};
+
+      projects = data.repositories
+        .filter(repo => !hidden.has(repo.name))
+        .filter(repo => !(filters.hideForks && repo.fork))
+        .filter(repo => !(filters.hideDotFiles && repo.name.startsWith('.')))
+        .filter(repo => (repo.stars || 0) >= (filters.minimumStars || 0))
+        .map(repo => {
+          const description = plainText(repo.description);
+          return {
+            ...repo,
+            description,
+            summary: summaries[repo.name] || description,
+            topics: Array.isArray(repo.topics) ? repo.topics : [],
+            stars: Number(repo.stars) || 0,
+            forks: Number(repo.forks) || 0,
+            category: getCategory(repo)
+          };
+        });
+
+      $('total-projects').textContent = format.format(projects.length);
+      $('total-stars').textContent = format.format(projects.reduce((sum, p) => sum + p.stars, 0));
+      $('stats').hidden = false;
+      if (data.lastUpdated) {
+        const date = new Date(data.lastUpdated);
+        if (!Number.isNaN(date.getTime())) {
+          $('last-updated').textContent = 'Projects updated ' + new Intl.DateTimeFormat('en-US', {
+            year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
+          }).format(date);
         }
-    }
-});
+      }
 
-// Update filter buttons based on available categories
-function updateFilterButtons() {
-    let filterContainer = document.querySelector('div.flex.flex-wrap.gap-2');
-    if (!filterContainer) {
-        // Try alternative selector
-        filterContainer = document.querySelector('.flex-wrap');
-        if (!filterContainer) {
-            return;
-        }
-    }
-
-    // Get unique categories from repositories
-    const categories = [...new Set(repositories.map(repo => repo.category))].filter(Boolean);
-
-    // Get category display names from config
-    const categoryDisplayNames = websiteConfig.categories?.displayNames || {};
-    const categoryOrder = websiteConfig.categories?.order || [];
-
-    // Sort categories according to config order
-    const sortedCategories = [...categories].sort((a, b) => {
-        const indexA = categoryOrder.indexOf(a);
-        const indexB = categoryOrder.indexOf(b);
-        if (indexA === -1 && indexB === -1) return a.localeCompare(b);
-        if (indexA === -1) return 1;
-        if (indexB === -1) return -1;
-        return indexA - indexB;
-    });
-
-    // Create "All" button
-    const allButton = document.createElement('button');
-    allButton.className = 'filter-btn active px-4 py-2 rounded-lg bg-primary-600 text-white text-sm sm:text-base';
-    allButton.setAttribute('data-filter', 'all');
-    allButton.textContent = 'All';
-
-    // Clear existing filter buttons and add new ones
-    filterContainer.innerHTML = '';
-    filterContainer.appendChild(allButton);
-
-    // Add category buttons
-    sortedCategories.forEach(category => {
-        const displayName = categoryDisplayNames[category] || category.charAt(0).toUpperCase() + category.slice(1);
-        const button = document.createElement('button');
-        button.className = 'filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 text-sm sm:text-base';
-        button.setAttribute('data-filter', category);
-        button.textContent = displayName;
-        filterContainer.appendChild(button);
-    });
-}
-
-// Update project count display
-function updateProjectCount() {
-    if (projectCountElement) {
-        const totalProjects = repositories.length;
-        projectCountElement.textContent = `Showing ${totalProjects} of ${totalProjects} projects`;
-    }
-}
-
-// Sort repositories
-function sortRepositories(repos, sortBy) {
-    const sorted = [...repos];
-    switch (sortBy) {
-        case 'name':
-            return sorted.sort((a, b) => a.name.localeCompare(b.name));
-        case 'stars':
-            return sorted.sort((a, b) => (b.stars || 0) - (a.stars || 0));
-        case 'forks':
-            return sorted.sort((a, b) => (b.forks || 0) - (a.forks || 0));
-        case 'updated':
-            return sorted.sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0));
-        default:
-            return sorted;
-    }
-}
-
-// Render projects
-function renderProjects() {
-    if (!projectsGrid) {
-        return;
-    }
-
-    let filteredRepos = repositories.filter(repo => {
-        const matchesFilter = currentFilter === 'all' || repo.category === currentFilter;
-        const matchesSearch = repo.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            (repo.description && repo.description.toLowerCase().includes(searchTerm.toLowerCase())) ||
-            (repo.topics && repo.topics.some(topic => topic.toLowerCase().includes(searchTerm.toLowerCase())));
-        return matchesFilter && matchesSearch;
-    });
-
-    // Sort the filtered repositories
-    filteredRepos = sortRepositories(filteredRepos, currentSort);
-
-    // Update project count
-    if (projectCountElement) {
-        const totalVisible = filteredRepos.length;
-        const totalAll = repositories.length;
-        projectCountElement.textContent = `Showing ${totalVisible} of ${totalAll} projects`;
-    }
-
-    if (filteredRepos.length === 0) {
-        projectsGrid.innerHTML = `
-            <div class="col-span-full text-center py-12">
-                <div class="text-gray-400 text-6xl mb-4">🔍</div>
-                <h3 class="text-xl font-semibold text-gray-900 mb-2">No projects found</h3>
-                <p class="text-gray-600">Try adjusting your search or filter criteria.</p>
-            </div>
-        `;
-        return;
-    }
-
-    projectsGrid.innerHTML = filteredRepos.map(repo => {
-        const displayConfig = websiteConfig.display || {};
-        const maxTopics = displayConfig.maxTopicsDisplay || 3;
-        const topics = repo.topics || [];
-        const language = repo.language || 'Unknown';
-        const description = repo.description || 'No description available';
-
-        // Determine the link destination - prefer GitHub Pages if available
-        const projectLink = repo.has_pages && repo.pages_url ? repo.pages_url : repo.url;
-        const repoLink = repo.url; // Always link to repository for "View Repo"
-
-        // Get image from config, fallback to repo image or default
-        const configImages = websiteConfig.images || {};
-        const repoImage = configImages[repo.name] || repo.image || 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
-
-        return `
-        <div class="project-card bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-1 flex flex-col h-full"
-            data-category="${repo.category}" style="opacity: 1; transform: translateY(0px); transition: 0.5s;">
-            <div class="aspect-video bg-gradient-to-br from-blue-50 to-indigo-100 relative overflow-hidden cursor-pointer"
-                onclick="window.open('${projectLink}', '_blank')">
-                <img src="${repoImage}" alt="${repo.name}" class="w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-                <div class="absolute top-4 right-4">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/90 text-gray-800">
-                        ${language}
-                    </span>
-                </div>
-                ${repo.has_pages && repo.pages_url ? `
-                <div class="absolute top-4 left-4">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                        <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd"
-                                d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z"
-                                clip-rule="evenodd"></path>
-                        </svg>
-                        Live
-                    </span>
-                </div>
-                ` : ''}
-            </div>
-            <div class="p-6 flex flex-col flex-grow">
-                <div class="flex items-start justify-between mb-3">
-                    <h3 class="text-lg font-semibold text-gray-900 hover:text-primary-600 transition-colors cursor-pointer"
-                        onclick="window.open('${projectLink}', '_blank')">
-                        ${repo.name}
-                    </h3>
-                    <div class="flex items-center space-x-3 text-sm text-gray-500 flex-shrink-0">
-                        <span class="flex items-center">
-                            <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                            </svg>
-                            ${formatNumber(repo.stars)}
-                        </span>
-                        <span class="flex items-center">
-                            <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd"
-                                    d="M7.707 3.293a1 1 0 010 1.414L5.414 7H11a7 7 0 017 7v2a1 1 0 11-2 0v-2a5 5 0 00-5-5H5.414l2.293 2.293a1 1 0 11-1.414 1.414L2.586 7l3.707-3.707a1 1 0 011.414 0z"
-                                    clip-rule="evenodd"></path>
-                            </svg>
-                            ${formatNumber(repo.forks)}
-                        </span>
-                    </div>
-                </div>
-                <p class="text-gray-600 text-sm mb-4 flex-grow">${description}</p>
-                ${topics.length > 0 ? `
-                <div class="flex flex-wrap gap-2 mb-4">
-                    ${topics.slice(0, maxTopics).map(topic => `
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-50 text-primary-700">
-                            ${topic}
-                        </span>
-                    `).join('')}
-                    ${topics.length > maxTopics ? `<span class="text-xs text-gray-500">+${topics.length - maxTopics} more</span>` : ''}
-                </div>
-                ` : ''}
-                <div class="flex justify-between items-center mt-auto">
-                    ${repo.has_pages && repo.pages_url ? `
-                    <a href="${repo.pages_url}" target="_blank"
-                        class="inline-flex items-center text-green-600 hover:text-green-700 font-medium text-sm">
-                        <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd"
-                                d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z"
-                                clip-rule="evenodd"></path>
-                        </svg>
-                        Live Demo
-                    </a>
-                    ` : '<div></div>'}
-                    <a href="${repoLink}" target="_blank"
-                        class="inline-flex items-center text-primary-600 hover:text-primary-700 font-medium text-sm">
-                        View Repo
-                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14">
-                            </path>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-        `;
-    }).join('');
-
-    // Add animation to cards
-    const cards = document.querySelectorAll('.project-card');
-    cards.forEach((card, index) => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(20px)';
-        setTimeout(() => {
-            card.style.transition = 'all 0.5s ease';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-        }, index * 100);
-    });
-}
-
-// Setup event listeners
-function setupEventListeners() {
-    // Mobile menu functionality
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+      renderSelected();
+      renderCategories();
+      renderProjects();
+      ['search', 'sort'].forEach(id => {
+        $(id).disabled = false;
+        $(id).addEventListener(id === 'search' ? 'input' : 'change', () => {
+          limit = pageSize;
+          renderProjects();
         });
-
-        // Close mobile menu when clicking on links
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
+      });
+      $('more').addEventListener('click', () => {
+        const previous = $('gallery').children.length;
+        limit += pageSize;
+        renderProjects();
+        const next = $('gallery').children[previous];
+        if (next) next.querySelector('h3 a')?.focus({ preventScroll: true });
+      });
+    } catch (error) {
+      console.error(error);
+      $('project-count').textContent = '';
+      $('message').replaceChildren(
+        el('p', '', 'Unable to load projects. Reload the page or browse the repositories on GitHub.'),
+        link('View GitHub repositories', 'https://github.com/1038lab?tab=repositories')
+      );
+      $('message').hidden = false;
     }
+  }
 
-    // Search functionality
-    if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-            searchTerm = e.target.value;
-            renderProjects();
-        });
-    }
-
-    // Sort functionality
-    if (sortSelect) {
-        sortSelect.addEventListener('change', (e) => {
-            currentSort = e.target.value;
-            renderProjects();
-        });
-    }
-
-    // Filter functionality - use event delegation for dynamically created buttons
-    let filterContainer = document.querySelector('div.flex.flex-wrap.gap-2');
-    if (!filterContainer) {
-        filterContainer = document.querySelector('.flex-wrap');
-    }
-    if (filterContainer) {
-        filterContainer.addEventListener('click', (e) => {
-            if (e.target.classList.contains('filter-btn')) {
-                const allFilterButtons = filterContainer.querySelectorAll('.filter-btn');
-                allFilterButtons.forEach(btn => {
-                    btn.classList.remove('active', 'bg-primary-600', 'text-white');
-                    btn.classList.add('bg-gray-200', 'text-gray-700');
-                });
-                e.target.classList.remove('bg-gray-200', 'text-gray-700');
-                e.target.classList.add('active', 'bg-primary-600', 'text-white');
-                currentFilter = e.target.dataset.filter;
-                renderProjects();
-            }
-        });
-    }
-
-    // Smooth scrolling for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-}
-
-// Setup scroll effects
-function setupScrollEffects() {
-    const navbar = document.querySelector('nav');
-
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 100) {
-            navbar.classList.add('shadow-lg');
-        } else {
-            navbar.classList.remove('shadow-lg');
-        }
-    });
-
-    // Intersection Observer for animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-
-    // Observe sections for scroll animations
-    document.querySelectorAll('section').forEach(section => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(30px)';
-        section.style.transition = 'all 0.6s ease';
-        observer.observe(section);
-    });
-}
-
-// Utility functions
-function formatNumber(num) {
-    if (num >= 1000) {
-        return (num / 1000).toFixed(1) + 'k';
-    }
-    return num.toString();
-}
+  init();
+})();
